@@ -55,16 +55,23 @@ function PublicationList({
   }
 
   return (
-    <div className="space-y-12">
-      {groupByYear(items).map((group) => (
-        <div key={group.year} className="space-y-10">
-          <div className="flex items-center gap-4">
-            <span className="font-serif text-sm text-zinc-400">{group.year}</span>
+    <div>
+      {groupByYear(items).map((group, index) => (
+        <div key={group.year} className={index > 0 ? "mt-12" : undefined}>
+          <div className="mb-3 flex items-center gap-3">
+            <span className="font-serif text-sm leading-none text-zinc-400">
+              {group.year}
+            </span>
             <span className="h-px flex-1 bg-zinc-200" />
           </div>
-          {group.items.map((publication) => (
-            <PublicationEntry key={publication.title} publication={publication} />
-          ))}
+          <div className="space-y-12">
+            {group.items.map((publication) => (
+              <PublicationEntry
+                key={publication.title}
+                publication={publication}
+              />
+            ))}
+          </div>
         </div>
       ))}
     </div>
