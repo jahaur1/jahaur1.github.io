@@ -30,6 +30,7 @@ const ui = {
     advisor: "Advisor",
     thesis: "Thesis",
     builtWith: "Built with",
+    lastUpdated: "Last updated",
   },
   zh: {
     news: "新闻",
@@ -49,6 +50,7 @@ const ui = {
     advisor: "导师",
     thesis: "学位论文",
     builtWith: "基于",
+    lastUpdated: "最后更新于",
   },
 } as const;
 
