@@ -1,0 +1,59 @@
+export interface Publication {
+  year: string;
+  conference: string;
+  title: string;
+  authors: string;
+  paperUrl?: string;
+  codeUrl?: string;
+  bibtex?: string;
+  tldr?: string;
+  tldrZh?: string;
+  imageUrl?: string;
+  award?: string;
+}
+
+export const publicationData: Publication[] = [
+  {
+    year: "2026",
+    conference: "PeerJ Computer Science",
+    title:
+      "DTG-LKNet: Dual Spatio-Temporal Graphs and Large-Kernel Convolutions Network for Traffic Prediction",
+    authors:
+      "Jiahao Cao, Yuan Tian, YangSheng Long, Peng Wang, Tong Xiao, Peng Ye, Guoqing Teng",
+    paperUrl: "https://doi.org/10.7717/peerj-cs.3793",
+    codeUrl: "https://github.com/jahaur1/DTG_LKNet",
+    bibtex: "/bib/cao2026dtg.bib",
+    tldr: "Deformable sampling adapts around salient timestamps. Large-kernel convolution widens the temporal field for long-range dependence. A functional-similarity graph and the road-topology graph capture distant correlation and local network structure.",
+    tldrZh:
+      "可变形采样围绕关键时刻自适应取点。大核卷积扩大时间感受野，用来捕捉长程依赖。功能相似图与道路拓扑图分别刻画远距离关联和局部路网结构。",
+  },
+  {
+    year: "2026",
+    conference: "Digital Signal Processing",
+    title:
+      "Monocular Vehicle Pose and Shape Reconstruction with Dual-Branch Scene-Aware and Adaptive Feature Fusion",
+    authors:
+      "Peng Ye, Qi Han, Zhong Li, Long Cao, Tengfei Weng, Yuan Tian, Peng Cao, Cong Han, Jiahao Cao",
+    paperUrl: "https://doi.org/10.1016/j.dsp.2025.105866",
+    bibtex: "/bib/ye2026monocular.bib",
+  },
+  {
+    year: "2025",
+    conference: "Electric Power Systems Research",
+    title:
+      "Hybrid Prediction Model of Electric Vehicle Charging Load Based on STL Decomposition and Multi-Branch Neural Network",
+    authors:
+      "Zhong Li, Tong Xiao, Jiahao Cao, Peng Ye, Siyuan Tan, Cong Han",
+    paperUrl: "https://doi.org/10.1016/j.epsr.2025.112061",
+    bibtex: "/bib/li2025ev.bib",
+  },
+  {
+    year: "2025",
+    conference: "Applied Sciences",
+    title:
+      "Frequency-Aware and Interactive Spatial-Temporal Graph Convolutional Network for Traffic Flow Prediction",
+    authors: "Guoqing Teng, Han Wu, Hao Wu, Jiahao Cao, Meng Zhao",
+    paperUrl: "https://doi.org/10.3390/app152011254",
+    bibtex: "/bib/teng2025fistgcn.bib",
+  },
+];
