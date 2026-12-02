@@ -6,5 +6,5 @@ export interface CustomMetadata {
 export const customMetadata: CustomMetadata = {
   title: "Jiahao Cao",
   description:
-    "Jiahao Cao, Hunan University. AI for spatiotemporal prediction, environmental sensing, and traffic forecasting.",
+    "Jiahao Cao, Ph.D. student at Hunan University. Spatiotemporal machine learning, traffic forecasting, environmental sensing, and graph-based learning.",
 };

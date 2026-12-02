@@ -90,15 +90,15 @@ export default function Home() {
           </div>
 
           {/* Right Column - Scrolling Content */}
-          <div className="col-span-12 md:col-span-7 md:col-start-6 space-y-24">
+          <div className="col-span-12 md:col-span-7 md:col-start-6 space-y-16">
             {/* About section is typically first */}
             {aboutMe.description && (
               <section>
                 <div className="mb-4 flex justify-end">
                   <LanguageSwitch />
                 </div>
-                <p
-                  className="font-serif text-sm leading-relaxed text-zinc-700 [&_a]:underline [&_a]:text-zinc-900 [&_a:hover]:text-zinc-600"
+                <div
+                  className="space-y-4 font-serif text-sm leading-relaxed text-zinc-700 [&_p]:m-0 [&_strong]:font-semibold [&_strong]:text-zinc-900 [&_a]:underline [&_a]:text-zinc-900 [&_a:hover]:text-zinc-600"
                   dangerouslySetInnerHTML={{
                     __html: text(aboutMe.description, aboutMe.descriptionZh),
                   }}
@@ -113,7 +113,7 @@ export default function Home() {
                 case Section.News:
                   return (
                     <section key={sectionName}>
-                      <h2 className="font-serif text-l mb-12 tracking-wide uppercase">
+                      <h2 className="font-serif text-l mb-6 tracking-wide uppercase">
                         {label("news")}
                       </h2>
                       <div className="space-y-12">
@@ -129,7 +129,7 @@ export default function Home() {
                   return (
                     educationData.length > 0 && (
                       <section key={sectionName}>
-                        <h2 className="font-serif text-zinc-700 mb-12 tracking-wide uppercase">
+                        <h2 className="font-serif text-zinc-700 mb-6 tracking-wide uppercase">
                           {label("education")}
                         </h2>
                         <div className="space-y-12">
@@ -150,7 +150,7 @@ export default function Home() {
                   return (
                     publicationData.length > 0 && (
                       <section key={sectionName}>
-                        <h2 className="font-serif text-l mb-12 tracking-wide uppercase">
+                        <h2 className="font-serif text-l mb-6 tracking-wide uppercase">
                           {label("publications")}
                         </h2>
                         <PublicationList
@@ -180,7 +180,7 @@ export default function Home() {
                 case Section.Awards:
                   return (
                     <section key={sectionName}>
-                      <h2 className="font-serif text-md mb-12 tracking-wide uppercase">
+                      <h2 className="font-serif text-md mb-6 tracking-wide uppercase">
                         {label("awards")}
                       </h2>
                       <div className="space-y-8">
@@ -194,7 +194,7 @@ export default function Home() {
                   return (
                     experienceData.length > 0 && (
                       <section key={sectionName}>
-                        <h2 className="font-serif text-md mb-12 tracking-wide uppercase">
+                        <h2 className="font-serif text-md mb-6 tracking-wide uppercase">
                           {label("experience")}
                         </h2>
                         <div className="space-y-12">
@@ -211,7 +211,7 @@ export default function Home() {
                 case Section.Portfolio:
                   return (
                     <section key={sectionName}>
-                      <h2 className="font-serif text-md mb-12 tracking-wide uppercase">
+                      <h2 className="font-serif text-md mb-6 tracking-wide uppercase">
                           {label("projects")}
                       </h2>
                       <div className="space-y-12">

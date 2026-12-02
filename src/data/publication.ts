@@ -20,7 +20,7 @@ export const publicationData: Publication[] = [
       "DTG-LKNet: Dual Spatio-Temporal Graphs and Large-Kernel Convolutions Network for Traffic Prediction",
     authors:
       "Jiahao Cao, Yuan Tian, YangSheng Long, Peng Wang, Tong Xiao, Peng Ye, Guoqing Teng",
-    paperUrl: "https://doi.org/10.7717/peerj-cs.3793",
+    paperUrl: "https://peerj.com/articles/cs-3793.html",
     codeUrl: "https://github.com/jahaur1/DTG_LKNet",
     bibtex: "/bib/cao2026dtg.bib",
     tldr: "Deformable sampling adapts around salient timestamps. Large-kernel convolution widens the temporal field for long-range dependence. A functional-similarity graph and the road-topology graph capture distant correlation and local network structure.",
@@ -34,7 +34,8 @@ export const publicationData: Publication[] = [
       "Monocular Vehicle Pose and Shape Reconstruction with Dual-Branch Scene-Aware and Adaptive Feature Fusion",
     authors:
       "Peng Ye, Qi Han, Zhong Li, Long Cao, Tengfei Weng, Yuan Tian, Peng Cao, Cong Han, Jiahao Cao",
-    paperUrl: "https://doi.org/10.1016/j.dsp.2025.105866",
+    paperUrl:
+      "https://www.sciencedirect.com/science/article/pii/S1051200425008826",
     bibtex: "/bib/ye2026monocular.bib",
   },
   {
@@ -44,7 +45,8 @@ export const publicationData: Publication[] = [
       "Hybrid Prediction Model of Electric Vehicle Charging Load Based on STL Decomposition and Multi-Branch Neural Network",
     authors:
       "Zhong Li, Tong Xiao, Jiahao Cao, Peng Ye, Siyuan Tan, Cong Han",
-    paperUrl: "https://doi.org/10.1016/j.epsr.2025.112061",
+    paperUrl:
+      "https://www.sciencedirect.com/science/article/pii/S0378779625006492",
     bibtex: "/bib/li2025ev.bib",
   },
   {
@@ -53,7 +55,7 @@ export const publicationData: Publication[] = [
     title:
       "Frequency-Aware and Interactive Spatial-Temporal Graph Convolutional Network for Traffic Flow Prediction",
     authors: "Guoqing Teng, Han Wu, Hao Wu, Jiahao Cao, Meng Zhao",
-    paperUrl: "https://doi.org/10.3390/app152011254",
+    paperUrl: "https://www.mdpi.com/2076-3417/15/20/11254",
     bibtex: "/bib/teng2025fistgcn.bib",
   },
 ];
