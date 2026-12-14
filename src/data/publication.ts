@@ -40,6 +40,17 @@ export const publicationData: Publication[] = [
     imageUrl: "/papers/dsa-maf-cover.png",
   },
   {
+    year: "2026",
+    conference: "Journal of Water Process Engineering",
+    title:
+      "Pollution-source screening and source-type identification in urban sewers from paired real-time COD monitoring: A Mamba network trained on advection–dispersion–reaction simulations",
+    authors:
+      "Enjun Lin, Chenyu Liu, Zixing He, Jiahao Cao, Haowen Chen, Yujie Yang, Ping Zhang, Rui Zuo, Liqun Wen, Yizhang Wen",
+    paperUrl:
+      "https://www.sciencedirect.com/science/article/pii/S2214714426019410",
+    bibtex: "/bib/lin2026pollution.bib",
+  },
+  {
     year: "2025",
     conference: "Electric Power Systems Research",
     title:
