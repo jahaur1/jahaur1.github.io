@@ -19,7 +19,7 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
 
   const links = [
     aboutMe.email
-      ? { href: `mailto:${aboutMe.email}`, label: label("email") }
+      ? { href: `mailto:${aboutMe.email}`, label: aboutMe.email }
       : null,
     aboutMe.orcidUrl ? { href: aboutMe.orcidUrl, label: "ORCID" } : null,
     aboutMe.githubUsername
