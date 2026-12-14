@@ -18,23 +18,13 @@ import { awardData } from "@/data/awards";
 import { sectionOrder, Section } from "@/data/section-order";
 import { Publication } from "@/data/publication";
 import { useLocale } from "@/i18n/locale";
-import { LanguageSwitch } from "@/components/language-switch";
+
+const sectionClass = "scroll-mt-24 border-t border-[#e6e9ef] pt-8";
+const headingClass = "mb-5 text-[1.75rem] font-semibold tracking-tight";
+const emptyHeadingClass = "text-[1.75rem] font-semibold tracking-tight";
 
 function isFirstAuthor(publication: Publication) {
   return publication.authors.trim().startsWith(aboutMe.name);
-}
-
-function groupByYear(items: Publication[]) {
-  const groups: { year: string; items: Publication[] }[] = [];
-  for (const item of items) {
-    const last = groups[groups.length - 1];
-    if (!last || last.year !== item.year) {
-      groups.push({ year: item.year, items: [item] });
-    } else {
-      last.items.push(item);
-    }
-  }
-  return groups;
 }
 
 function PublicationList({
@@ -44,34 +34,11 @@ function PublicationList({
   items: Publication[];
   showYears?: boolean;
 }) {
-  if (!showYears) {
-    return (
-      <div className="space-y-12">
-        {items.map((publication) => (
-          <PublicationEntry key={publication.title} publication={publication} />
-        ))}
-      </div>
-    );
-  }
-
   return (
-    <div>
-      {groupByYear(items).map((group, index) => (
-        <div key={group.year} className={index > 0 ? "mt-12" : undefined}>
-          <div className="mb-3 flex items-center gap-3">
-            <span className="font-serif text-sm leading-none text-zinc-400">
-              {group.year}
-            </span>
-            <span className="h-px flex-1 bg-zinc-200" />
-          </div>
-          <div className="space-y-12">
-            {group.items.map((publication) => (
-              <PublicationEntry
-                key={publication.title}
-                publication={publication}
-              />
-            ))}
-          </div>
+    <div className="divide-y divide-[#e6e9ef]">
+      {items.map((publication) => (
+        <div key={publication.title} className="first:[&_article]:pt-0">
+          <PublicationEntry publication={publication} showYear={showYears} />
         </div>
       ))}
     </div>
@@ -79,51 +46,48 @@ function PublicationList({
 }
 
 export default function Home() {
-  const { label, text } = useLocale();
+  const { label } = useLocale();
   const [showAllPapers, setShowAllPapers] = useState(false);
 
+  const nav = [
+    { href: "#news", name: label("news") },
+    { href: "#publication", name: label("publications") },
+    { href: "#portfolio", name: label("projects") },
+    { href: "#awards", name: label("awards") },
+  ];
+
   return (
-    <div className="min-h-screen bg-[#FFFCF8]">
-      {/* Don't have a great call on whether max-w-screen-xl is better */}
-      <div className="max-w-screen-lg mx-auto px-8 py-24">
-        {/* Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-2">
-          {/* Left Column - Fixed Info */}
-          <div className="col-span-12 md:col-span-4 space-y-12 mb-8 md:mb-0">
-            {/* Profile */}
-            <div className="md:sticky top-12 space-y-8">
-              <ProfileSection aboutMe={aboutMe} />
-            </div>
+    <div id="top" className="min-h-screen bg-[#fafbfd] text-[#202737]">
+      <div className="mx-auto max-w-[1000px] px-6 md:px-8">
+        <header className="sticky top-0 z-10 -mx-6 border-b border-[#e6e9ef] bg-[#fafbfd]/90 px-6 py-4 backdrop-blur md:-mx-8 md:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <a href="#top" className="text-sm font-semibold tracking-tight">
+              {aboutMe.name}
+            </a>
+            <nav className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#4b5568]">
+              {nav.map((item) => (
+                <a key={item.href} href={item.href} className="hover:text-[#202737]">
+                  {item.name}
+                </a>
+              ))}
+            </nav>
           </div>
+        </header>
 
-          {/* Right Column - Scrolling Content */}
-          <div className="col-span-12 md:col-span-7 md:col-start-6 space-y-16">
-            {/* About section is typically first */}
-            {aboutMe.description && (
-              <section>
-                <div className="mb-4 flex justify-end">
-                  <LanguageSwitch />
-                </div>
-                <div
-                  className="space-y-4 font-serif text-sm leading-relaxed text-zinc-700 [&_p]:m-0 [&_strong]:font-semibold [&_strong]:text-zinc-900 [&_a]:underline [&_a]:text-zinc-900 [&_a:hover]:text-zinc-600"
-                  dangerouslySetInnerHTML={{
-                    __html: text(aboutMe.description, aboutMe.descriptionZh),
-                  }}
-                />
-              </section>
-            )}
+        <div className="pb-16 pt-10">
+          <ProfileSection aboutMe={aboutMe} />
 
-            {/* Map through sectionOrder to render sections in correct order */}
+          <div className="mt-12 space-y-10">
             {sectionOrder.map((sectionName) => {
               // Most of this is redundant... but in case it needs to be unique.
               switch (sectionName) {
                 case Section.News:
                   return (
-                    <section key={sectionName}>
-                      <h2 className="font-serif text-l mb-6 tracking-wide uppercase">
+                    <section id="news" key={sectionName} className={sectionClass}>
+                      <h2 className={newsData.length ? headingClass : emptyHeadingClass}>
                         {label("news")}
                       </h2>
-                      <div className="space-y-12">
+                      <div className="space-y-8">
                         {newsData.map((news, index) => (
                           <div key={index}>
                             <NewsEntry news={news} />
@@ -135,8 +99,8 @@ export default function Home() {
                 case Section.Education:
                   return (
                     educationData.length > 0 && (
-                      <section key={sectionName}>
-                        <h2 className="font-serif text-zinc-700 mb-6 tracking-wide uppercase">
+                      <section id="education" key={sectionName} className={sectionClass}>
+                        <h2 className={headingClass}>
                           {label("education")}
                         </h2>
                         <div className="space-y-12">
@@ -156,8 +120,8 @@ export default function Home() {
                     : firstAuthorPapers;
                   return (
                     publicationData.length > 0 && (
-                      <section key={sectionName}>
-                        <h2 className="font-serif text-l mb-6 tracking-wide uppercase">
+                      <section id="publication" key={sectionName} className={sectionClass}>
+                        <h2 className={headingClass}>
                           {label("publications")}
                         </h2>
                         <PublicationList
@@ -170,14 +134,14 @@ export default function Home() {
                               <button
                                 type="button"
                                 onClick={() => setShowAllPapers((open) => !open)}
-                                className="text-sm font-medium tracking-wide text-zinc-900 underline decoration-zinc-400 underline-offset-4 hover:decoration-zinc-900"
+                                className="text-sm font-semibold text-[#2458c4] hover:text-[#1b4496]"
                               >
                                 {showAllPapers
                                   ? label("fewerPapers")
                                   : label("otherPapers")}
                               </button>
                             </div>
-                            <div className="mt-3 h-px bg-zinc-300" />
+                            <div className="mt-3 h-px bg-[#e6e9ef]" />
                           </div>
                         )}
                       </section>
@@ -186,11 +150,11 @@ export default function Home() {
                 }
                 case Section.Awards:
                   return (
-                    <section key={sectionName}>
-                      <h2 className="font-serif text-md mb-6 tracking-wide uppercase">
+                    <section id="awards" key={sectionName} className={sectionClass}>
+                      <h2 className={headingClass}>
                         {label("awards")}
                       </h2>
-                      <div className="space-y-8">
+                      <div>
                         {awardData.map((award) => (
                           <AwardEntry key={award.title} award={award} />
                         ))}
@@ -200,8 +164,8 @@ export default function Home() {
                 case Section.Experience:
                   return (
                     experienceData.length > 0 && (
-                      <section key={sectionName}>
-                        <h2 className="font-serif text-md mb-6 tracking-wide uppercase">
+                      <section id="experience" key={sectionName} className={sectionClass}>
+                        <h2 className={headingClass}>
                           {label("experience")}
                         </h2>
                         <div className="space-y-12">
@@ -217,11 +181,11 @@ export default function Home() {
                   );
                 case Section.Portfolio:
                   return (
-                    <section key={sectionName}>
-                      <h2 className="font-serif text-md mb-6 tracking-wide uppercase">
+                    <section id="portfolio" key={sectionName} className={sectionClass}>
+                      <h2 className={portfolioData.length ? headingClass : emptyHeadingClass}>
                           {label("projects")}
                       </h2>
-                      <div className="space-y-12">
+                      <div className="space-y-8">
                         {portfolioData.map((portfolio, index) => (
                           <PortfolioEntry key={index} portfolio={portfolio} />
                         ))}

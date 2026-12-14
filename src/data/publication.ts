@@ -8,7 +8,7 @@ export interface Publication {
   bibtex?: string;
   tldr?: string;
   tldrZh?: string;
-  imageUrl?: string;
+  imageUrl?: string; // e.g. "/papers/figure.png" in public/
   award?: string;
 }
 
@@ -37,6 +37,7 @@ export const publicationData: Publication[] = [
     paperUrl:
       "https://www.sciencedirect.com/science/article/pii/S1051200425008826",
     bibtex: "/bib/ye2026monocular.bib",
+    imageUrl: "/papers/dsa-maf-cover.png",
   },
   {
     year: "2025",

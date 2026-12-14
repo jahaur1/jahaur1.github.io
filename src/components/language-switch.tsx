@@ -10,7 +10,9 @@ export function LanguageSwitch() {
       onClick={() => setLocale(value)}
       aria-pressed={locale === value}
       className={`tracking-wide ${
-        locale === value ? "text-zinc-900" : "text-zinc-400 hover:text-zinc-700"
+        locale === value
+          ? "font-semibold text-[#202737]"
+          : "text-[#98a2b3] hover:text-[#4b5568]"
       }`}
     >
       {name}

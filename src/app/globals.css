@@ -8,9 +8,10 @@
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: var(--source-serif-font), Georgia, serif;
+  color: #202737;
+  background: #fafbfd;
+  font-family: var(--font-geist-sans), "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
 }
 
 /* Elements marked with serif class or font-serif will use Source Serif */

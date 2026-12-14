@@ -29,8 +29,8 @@ export function SiteFooter() {
   const updated = process.env.NEXT_PUBLIC_LAST_UPDATED ?? "";
 
   return (
-    <footer className="border-t border-neutral-200 bg-[#FFFCF8]">
-      <div className="mx-auto max-w-7xl px-6 pt-12 pb-8">
+    <footer className="border-t border-[#e6e9ef] bg-[#fafbfd]">
+      <div className="mx-auto max-w-[1000px] px-6 pt-10 pb-8 md:px-8">
         <div className="flex flex-row justify-between">
           <p className="mb-4 text-sm text-neutral-600">
             © {new Date().getFullYear()} {aboutMe.name}.

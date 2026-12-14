@@ -7,22 +7,21 @@ export function AwardEntry({ award }: { award: Award }) {
   const title = text(award.title, award.titleZh);
 
   return (
-    <div className="grid grid-cols-4 gap-x-2">
-      <span className="text-xs text-zinc-500 mt-1">{award.year}</span>
-      <div className="col-span-3 flex flex-col">
-        <h3 className="text-base font-serif">
+    <div className="flex gap-6 border-b border-[#e6e9ef] py-4 last:border-b-0">
+      <span className="w-12 shrink-0 pt-0.5 text-sm text-[#6b7385]">
+        {award.year}
+      </span>
+      <div className="min-w-0">
+        <h3 className="text-base font-semibold leading-snug text-[#202737]">
           {award.link ? (
             <a
               href={award.link}
-              className="group inline-flex items-center gap-2 hover:text-zinc-600 transition-colors"
+              className="inline-flex items-start gap-1 hover:text-[#2458c4]"
               target="_blank"
               rel="noopener noreferrer"
             >
               {title}
-              <ArrowUpRight
-                size={14}
-                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"
-              />
+              <ArrowUpRight size={14} className="mt-1 shrink-0" />
             </a>
           ) : (
             title
